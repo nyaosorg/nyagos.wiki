@@ -1,0 +1,8 @@
+2015/01/15 時点で以下の問題を確認した。(https://twitter.com/zetamatta/status/555561301330505728 からのスレッドより）
+
+* [MinGW32 本家](http://www.mingw.org/)で [Lua 5.3](http://www.lua.org/versions.html#5.3) をビルドすると、`LIBGCC_S_DW2-1.DLL` が必要な `lua53.dll` が作成されてしまう。
+   * [TDM-GCC MinGW Compiler](http://sourceforge.net/projects/tdm-gcc/)でビルドすると、`kernel32.dll` と `msvcrt.dll` だけに依存する `lua53.dll` が作成できるのを確認した。
+* `lua-5.3.0\` 直下から `mingw32-make.exe mingw` がエラー終了する。
+   * `lua-5.3.0\src` 以下からなら `mingw32-make.exe mingw` は正常に動作する。
+   * MSYS の `make.exe` ならば `lua-5.3.0\` 直下からでも `make.exe mingw` が正しく動作する。
+
