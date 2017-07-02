@@ -73,10 +73,6 @@ List the directory. Supported options are below:
 * `-h` With -l, print sizes in human readable format (e.g., 1K 234M 2G)
 * `-S` Sort by file size
 
-### `more`
-
-Support both UTF8 and ANSI-text (auto detected)
-
 ### `pwd`
 
 Print the current woking drive and directory.
@@ -135,6 +131,10 @@ Run another nyagos.exe on another console window.
 ### `su`
 
 Run another nyagos.exe as Administrator.
+
+### `sudo COMMAND ARGS(s)...`
+
+Run COMMAND as Administrator
 
 ## Commands implemented by Lua
 
