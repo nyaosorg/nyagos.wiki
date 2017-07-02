@@ -1,0 +1,164 @@
+[English](./04-Commands_en.md) / Japanese
+
+## 内蔵コマンド
+
+これらのコマンドはコマンド名とは別にエイリアスを持っています。
+たとえば `ls` は `__ls__` というエイリアスを持っています。
+
+### `bindkey キー名 機能名`
+
+一行入力のキー操作をカスタマイズします。
+
+キー名
+
+        "C_A" "C_B" ... "C_Z" "M_A" "M_B" ... "M_Z"
+        "F1" "F2" ..."F24"
+        "BACKSPACE" "CTRL" "DEL" "DOWN" "END"
+        "ENTER" "ESCAPE" "HOME" "LEFT" "RIGHT" "SHIFT" "UP"
+        "C_BREAK" "CAPSLOCK" "PAGEUP", "PAGEDOWN" "PAUSE"
+
+機能名
+
+        "BACKWARD_DELETE_CHAR" "BACKWARD_CHAR" "CLEAR_SCREEN" "DELETE_CHAR"
+        "DELETE_OR_ABORT" "ACCEPT_LINE" "KILL_LINE" "UNIX_LINE_DISCARD"
+        "FORWARD_CHAR" "BEGINNING_OF_LINE" "PASS" "YANK" "KILL_WHOLE_LINE"
+        "END_OF_LINE" "COMPLETE" "PREVIOUS_HISTORY" "NEXT_HISTORY" "INTR"
+        "ISEARCH_BACKWARD" "REPAINT_ON_NEWLINE"
+
+### `cd ドライブ:ディレクトリ`
+
+現在のカレントドライブ、ディレクトリを変更します。
+引数を省略すると、CMD.EXE と違い、環境変数 HOME 、あるいは 
+USERPROFILE の差す先のディレクトリへ移動します。
+CMD.EXE と違い、ドライブも同時に変更します。
+
+* `cd -` : 一つ前にいたディレクトリへ移動します
+* `cd -N` : N 回前のディレクトリへ移動します
+* `cd -h` , `cd ?` : 過去いたディレクトリを表示します
+* `cd --history` : 過去いたディレクトリを全て装飾なしで表示します
+
+### `chmod ooo FILE(s)`
+
+### `env ENVVAR1=VAL1 ENVVAR2=VAL2 ... COMMAND ARG(s)`
+
+COMMAND が実行されている間だけ、環境変数の値を変更します。
+
+### `more`
+
+UTF8 と ANSI テキストの双方をサポートします。(自動判別)
+
+### `exit`
+
+NYAGOS を終了します。
+
+### `history [件数]`
+
+ヒストリ内容を表示します。件数を省略すると、最近の10件が表示されます。
+
+### `ln [-s] SRC DST`
+
+ハードリンク、もしくは、シンボリックリンクを作成します。
+`nyagos.d\lns.lua` で定義されるエイリアス lns は UAC 昇格と
+`ln -s` を実行します。
+
+### `lnk FILENAME SHORTCUT [WORKING-DIRECTORY]`
+
+ショートカットを作成します
+
+### `ls [-オプション] …`
+
+ディレクトリの一覧を表示します。
+サポートしているオプションは以下の通りです。
+
+* `-l` ロングフォーマットで一覧を表示します。
+* `-F` ディレクトリ名の末尾に /  を、実行ファイル名の末尾に * を表示します。
+* `-o` カラー化します
+* `-a` 隠しファイルや「.」で始まるファイル名を含め、全て表示します。
+* `-R` サブディレクトリ以下も表示します。
+* `-1` ファイル名だけを表示します。
+* `-t` 最終変更日時でソートします。
+* `-r` ソート順を逆転します。
+* `-h` -l 使用時に、人間が読みやすい形式でサイズを表記します (例:1K 234M 2G)
+* `-S` ファイルサイズでソートします。
+
+### `pwd`
+
+現在のカレントドライブ + ディレクトリを表示します。
+
+* `pwd -N` : N 回 cd で移動する前のディレクトリを表示します。
+
+### `set 変数名=値`
+
+環境変数に値を設定します。値に空白等を含む場合、CMD.EXE と同様に
+「`set "変数名=値"`」とします。= 以降を省略すると、現在の変数の内容を
+表示します。
+
+以下の変数は特別な意味を持ちます。
+
+* `PROMPT` … プロンプトの文字列を設定します。`$P` 等のマクロ文字はCMD.EXE と同じです。shiena 様開発のモジュールによりエスケープシーケンスが使えます。
+* `set ENV^=値` ... `set ENV=値;%ENV%` と等価ですが、重複した値は削除します
+* `set ENV+=値` ... `set ENV=%ENV%;値` と等価ですが、重複した値は削除します
+
+### `touch [-t [CC[YY]MMDDhhmm[.ss]]] [-r 参照ファイル] ファイル名…`
+
+ファイルが存在すれば更新日時を更新し、存在しなければ新規作成します。
+
+### `which [-a] COMMAND-NAME`
+
+コマンド名に対して、どのファイルが実行されるか表示します
+
+* `-a` - %PATH% 上の全ての実行ファイルを表示します。
+
+### `copy SOURCE-FILENAME DESTINATE-FILENAME`
+### `copy SOURCE-FILENAME(S)... DESINATE-DIRECTORY`
+### `move OLD-FILENAME NEW-FILENAME`
+### `move SOURCE-FILENAME(S)... DESITINATE-DIRECTORY`
+### `del FILE(S)...`
+### `erase FILE(S)...`
+### `mkdir [/p] NEWDIR(S)...`
+### `rmdir [/s] DIR(S)...`
+### `pushd`
+### `popd`
+### `dirs`
+
+これらの内蔵版は、上書きや削除の際に常にプロンプトで実行可否を問い合わせます。
+
+### `source バッチファイル名`
+
+バッチファイルを CMD.EXE で実行して、CMD.EXE が変更した環境変数と
+カレントディレクトリを NYAGOS.EXE に取り込みます。
+
+コマンド名として「`source`」の代わりに「`.`」(ドット)一文字も使う
+ことができます。
+
+### `open FILE(s)`
+
+Windows で関連付けられたアプリケーションでファイルを開きます。
+
+### `clone`
+
+NYAGOS を別ウインドウで開きます。
+
+### `su`
+
+UAC 昇格された NYAGOS を別ウインドウで開きます。
+
+### `su COMMAND ARGS(s)...`
+
+UAC 昇格させて、コマンドを実行します。
+
+## Lua で実装されたコマンド
+
+### `lua_e "INLINE-LUA-COMMANDS"` (nyagos.d\aliased.lua) 
+
+内蔵Lua で引数の Lua コードを実行します。
+
+### `cd SHORTCUT.LNK` (nyagos.d\cdlnk.lua)
+
+cd のパラメータにショートカット(`*.lnk`)を指定できるようになっています
+
+### `trash FILE(S)` (nyagos.d\trash.lua)
+
+ファイルを Windows のゴミ箱に移動させます。
+
+<!-- set:fenc=utf8: -->
